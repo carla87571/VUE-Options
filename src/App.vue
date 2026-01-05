@@ -1,20 +1,14 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png" />
-  <component :is="currentComponent"></component>
+  <UserRepositories :user="'Diana'"></UserRepositories>
 </template>
 
 <script>
-import HelloWorld from "./components/HelloWorld.vue";
+import UserRepositories from "./components/UserRepositories.vue";
 
 export default {
   name: "App",
   components: {
-    HelloWorld,
-  },
-  data() {
-    return {
-      currentComponent: "HelloWorld",
-    };
+    UserRepositories,
   },
 };
 </script>
