@@ -3,12 +3,15 @@
 </template>
 
 <script>
-import { ref, computed } from "vue";
+import { toRefs, computed } from "vue";
 
 export default {
-  setup() {
-    const firstName = ref("Carla");
-    const lastName = ref("Mendía");
+  props: {
+    firstName: String,
+    lastName: String,
+  },
+  setup(props) {
+    const { firstName, lastName } = toRefs(props);
     const fullName = computed(() => `${firstName.value} ${lastName.value}`);
     return {
       fullName,

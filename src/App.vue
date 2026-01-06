@@ -1,5 +1,5 @@
 <template>
-  <HomePage></HomePage>
+  <HomePage firstName="Carla" lastName="Mendía"></HomePage>
 </template>
 
 <script>
