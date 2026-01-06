@@ -1,20 +1,13 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png" />
-  <component :is="currentComponent"></component>
+  <HomePage></HomePage>
 </template>
 
 <script>
-import HelloWorld from "./components/HelloWorld.vue";
-
+import HomePage from "./components/HomePage.vue";
 export default {
   name: "App",
   components: {
-    HelloWorld,
-  },
-  data() {
-    return {
-      currentComponent: "HelloWorld",
-    };
+    HomePage,
   },
 };
 </script>
