@@ -1,32 +1,17 @@
 <template>
-  <div>
-    {{ obj.counter }}
-    <button @click="stopCounter">Parar contador</button>
-  </div>
+  <div>{{ fullName }}</div>
 </template>
 
 <script>
-import { reactive, watch } from "vue";
+import { ref, computed } from "vue";
 
 export default {
   setup() {
-    const obj = reactive({ counter: 0 });
-    const intervalId = setInterval(() => obj.counter++, 50);
-
-    watch(
-      () => obj.counter,
-      (valor, anterior) => {
-        console.log(valor, anterior);
-      }
-    );
-
-    function stopCounter() {
-      clearInterval(intervalId);
-    }
-
+    const firstName = ref("Carla");
+    const lastName = ref("Mendía");
+    const fullName = computed(() => `${firstName.value} ${lastName.value}`);
     return {
-      obj,
-      stopCounter,
+      fullName,
     };
   },
 };
