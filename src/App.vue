@@ -3,7 +3,8 @@
 </template>
 
 <script>
-import HomePage from "./components/HomePage.vue";
+import HomePage from "@/components/HomePage.vue";
+
 export default {
   name: "App",
   components: {

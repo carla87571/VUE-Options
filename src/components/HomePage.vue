@@ -1,19 +1,32 @@
 <template>
-  <div>{{ counter }}</div>
+  <div>
+    {{ obj.counter }}
+    <button @click="stopCounter">Parar contador</button>
+  </div>
 </template>
 
 <script>
-import { reactive, toRefs, onUnmounted } from "vue";
+import { reactive, watch } from "vue";
 
 export default {
   setup() {
-    const state = reactive({ counter: 0 });
-    const interval = setInterval(() => state.counter++, 500);
+    const obj = reactive({ counter: 0 });
+    const intervalId = setInterval(() => obj.counter++, 50);
 
-    onUnmounted(() => clearInterval(interval));
+    watch(
+      () => obj.counter,
+      (valor, anterior) => {
+        console.log(valor, anterior);
+      }
+    );
+
+    function stopCounter() {
+      clearInterval(intervalId);
+    }
 
     return {
-      ...toRefs(state),
+      obj,
+      stopCounter,
     };
   },
 };
