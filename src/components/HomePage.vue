@@ -10,7 +10,9 @@ export default {
     firstName: String,
     lastName: String,
   },
-  setup(props) {
+  setup(props, context) {
+    console.log(context);
+
     const { firstName, lastName } = toRefs(props);
     const fullName = computed(() => `${firstName.value} ${lastName.value}`);
     return {
