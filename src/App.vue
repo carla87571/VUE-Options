@@ -1,17 +1,18 @@
 <template>
-  <HomePage firstName="Carla" lastName="Mendía" otro="algo"></HomePage>
+  <Home first-name="Diana" last-name="Martinez"></Home>
 </template>
 
 <script>
-import HomePage from "@/components/HomePage.vue";
+import Home from "@/components/Home.vue";
 import { provide } from "vue";
+
 export default {
   name: "App",
   components: {
-    HomePage,
+    Home,
   },
   setup() {
-    provide("username", "CMD");
+    provide("username", "DianaNerd");
   },
 };
 </script>
