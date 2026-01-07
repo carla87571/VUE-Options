@@ -4,11 +4,14 @@
 
 <script>
 import HomePage from "@/components/HomePage.vue";
-
+import { provide } from "vue";
 export default {
   name: "App",
   components: {
     HomePage,
+  },
+  setup() {
+    provide("username", "CMD");
   },
 };
 </script>
